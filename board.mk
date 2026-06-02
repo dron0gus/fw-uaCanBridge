@@ -18,7 +18,10 @@ DDEFS += -DUSB_DESCRIPTOR_STRING_CONTENT="'r', 0, 'u', 0, 's', 0, 'E', 0, 'F', 0
 DDEFS += -DBOARD_SERIAL="\"000000000000060000000000\""
 
 # Default H743 linker script is not compatible
-LDSCRIPT = $(PROJECT_DIR)/hw_layer/ports/stm32/stm32h7/STM32H723xG_ITCM64k.ld
+LDSCRIPT = $(PROJECT_DIR)/hw_layer/ports/stm32/stm32h7/STM32H723xG_ITCM64k_AXI_NC.ld
+# We need NOCACHE region to be accessable by SDMMC1
+DDEFS += -DSTM32_NOCACHE_IN_AXI=TRUE
+
 # Do not use HSE autodetection
 DDEFS += -DSTM32_HSECLK=20000000
 DDEFS += -DENABLE_AUTO_DETECT_HSE=FALSE
